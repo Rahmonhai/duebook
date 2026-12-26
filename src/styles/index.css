@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+/*
+ * Design tokens. Components use these names only, never raw colours.
+ * Two colours are reserved: `overdue` for late work and `today` for the current day.
+ */
+:root {
+  --paper: #e9eef1;
+  --sheet: #f9fbfc;
+  --ink: #12233d;
+  --ink-soft: #46566c;
+  --on-ink: #ffffff;
+  --rule: #c3cdd6;
+  --control: #6d7c8f;
+  --hover: #dde5ea;
+  --overdue: #b5121b;
+  --overdue-wash: #fbe6e5;
+  --today: #ffd84a;
+  --on-today: #12233d;
+  --caution: #744700;
+  --caution-wash: #fcf0d2;
+  --focus: #1d5fd1;
+  /* How far weight strips are lightened to stand out from the sheet. */
+  --strip-lift: 0%;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #0e1826;
+  --sheet: #152235;
+  --ink: #e8edf4;
+  --ink-soft: #a7b5c6;
+  --on-ink: #12233d;
+  --rule: #2f4058;
+  --control: #7e90a7;
+  --hover: #203149;
+  --overdue: #ff8f89;
+  --overdue-wash: #3b1c24;
+  --today: #ffd84a;
+  --on-today: #12233d;
+  --caution: #f2c55f;
+  --caution-wash: #322a14;
+  --focus: #8fbaff;
+  --strip-lift: 40%;
+  color-scheme: dark;
+}
+
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-on-ink: var(--on-ink);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-hover: var(--hover);
+  --color-overdue: var(--overdue);
+  --color-overdue-wash: var(--overdue-wash);
+  --color-today: var(--today);
+  --color-on-today: var(--on-today);
+  --color-caution: var(--caution);
+  --color-caution-wash: var(--caution-wash);
+  --color-focus: var(--focus);
+
+  /* Subject colours: all carry white text at 4.5:1 or better. None is red or yellow. */
+  --color-subject-cobalt: #1f5fbf;
+  --color-subject-teal: #0b7373;
+  --color-subject-green: #2b7630;
+  --color-subject-olive: #61660f;
+  --color-subject-ochre: #8a5a00;
+  --color-subject-violet: #6b46c1;
+  --color-subject-plum: #93348a;
+  --color-subject-slate: #55606e;
+
+  --font-sans: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
+
+  --text-*: initial;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.5rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.75rem;
+  --text-display: 2.125rem;
+  --text-display--line-height: 2.25rem;
+  --text-numeral: 3rem;
+  --text-numeral--line-height: 2.5rem;
+
+  --radius-*: initial;
+  --radius-control: 2px;
+  --radius-dialog: 4px;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink text-body font-sans;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  select,
+  summary,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Headings and main receive focus from script after navigation, not from the keyboard. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  ::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  dialog::backdrop {
+    background: rgb(10 18 30 / 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Condensed setting for numerals, badges and headings. */
+@utility condensed {
+  font-stretch: 75%;
+}
+
+@utility numeral {
+  font-stretch: 62%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+/* Submitted work waiting for a mark, in a weight strip. */
+@utility hatched {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--strip) 0 3px,
+    transparent 3px 6px
+  );
+}
